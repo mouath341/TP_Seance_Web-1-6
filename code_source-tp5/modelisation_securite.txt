@@ -1,0 +1,17 @@
+DOCUMENT DE MODÉLISATION (TP1)
+
+1. Entités Identifiées :
+   - Utilisateurs (Données personnelles, Auth)
+   - Produits (Stock, Prix)
+   - Commandes (Lien Utilisateur-Produit)
+   - Adresses (Sensible)
+
+2. Règles de Sécurité Appliquées (Privacy by Design) :
+   - Les mots de passe ne sont JAMAIS stockés en clair.
+   - Les emails sont uniques pour éviter l'énumération ou les doublons.
+   - Séparation des tables Adresses et Utilisateurs pour la normalisation (3FN).
+
+3. Schéma Relationnel (MLD) :
+   UTILISATEURS (id_user PK, nom, email, pass_hash)
+   ADRESSES (id_addr PK, rue, ville, id_user FK)
+   COMMANDES (id_cmd PK, date, id_user FK)

@@ -1,0 +1,77 @@
+/* TP 1 : Styles de base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+h1, h2 {
+    color: #0056b3;
+    text-align: center;
+}
+
+/* Styles de navigation */
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+input[type="submit"] {
+    background-color: #0056b3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* TP 2 : Responsive Design (Media Queries) */
+
+/* Pour tablettes et mobiles */
+@media screen and (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+        width: 90%; /* Prend plus de largeur sur petit écran */
+    }
+
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.5em; }
+
+    /* Navigation en colonne sur mobile */
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+}
+
+/* Pour très petits écrans */
+@media screen and (max-width: 480px) {
+    h1 { font-size: 1.5em; }
+    input[type="text"], input[type="password"] {
+        width: 100%; /* Champs en pleine largeur */
+    }
+}

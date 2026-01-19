@@ -1,0 +1,26 @@
+# Extrait de la configuration httpd-ssl.conf réalisée lors du TP
+
+<VirtualHost _default_:443>
+    DocumentRoot "C:/xampp/htdocs/code_source"
+    ServerName localhost:443
+
+    # Configuration SSL (TP 2)
+    SSLEngine on
+    SSLCertificateFile "conf/ssl.crt/server.crt"
+    SSLCertificateKeyFile "conf/ssl.key/server.key"
+
+    # Headers de Sécurité (TP 4)
+    <IfModule mod_headers.c>
+        # Bloque le clickjacking
+        Header always set X-Frame-Options "SAMEORIGIN"
+        
+        # Bloque le MIME sniffing
+        Header always set X-Content-Type-Options "nosniff"
+        
+        # Force le HTTPS (HSTS)
+        Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        
+        # Politique de contenu (CSP)
+        Header always set Content-Security-Policy "default-src 'self';"
+    </IfModule>
+</VirtualHost>
